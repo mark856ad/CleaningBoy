@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 8ff2a16585bfe4c65a56975a740a526c
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 425546
+  packageName: 'WOODLAND - FREE - Low Poly Medieval Interiors: Hearth & Craft'
+  packageVersion: 1.0
+  assetPath: Assets/WoodlandInteriors/RenderPipelines/HDRP/Materials/LPT_coal.mat
+  uploadId: 1042244
