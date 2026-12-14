@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eebb164f76544dc4abe6b70054e186f4, type: 3}
   m_Name: Filter
   m_EditorClassIdentifier: Assembly-CSharp::PartData
-  displayName: 
+  displayName: "\uD544\uD130"
   icon: {fileID: 0}
