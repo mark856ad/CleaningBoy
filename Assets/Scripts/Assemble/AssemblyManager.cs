@@ -19,6 +19,8 @@ public class AssemblyManager : MonoBehaviour
     [SerializeField] private PartSocket[] sockets;
     [Tooltip("true: 먼저 분해해야 결합 단계로 넘어간다. false: 바로 결합 단계에서 시작.")]
     [SerializeField] private bool requireDisassemblyFirst = true;
+    [Tooltip("조립이 완료되면 부품을 손으로 뺄 수 없게 잠근다.")]
+    [SerializeField] private bool lockPartsOnComplete = true;
 
     public AssemblyPhase Phase { get; private set; }
     public int FilledCount { get; private set; }
@@ -98,6 +100,14 @@ public class AssemblyManager : MonoBehaviour
 
     private void Complete()
     {
+        if (lockPartsOnComplete)
+        {
+            foreach (PartSocket socket in sockets)
+            {
+                socket.LockPart();
+            }
+        }
+
         SetPhase(AssemblyPhase.Done);
         OnAssemblyCompleted?.Invoke();
         if (GameManager.Instance != null)

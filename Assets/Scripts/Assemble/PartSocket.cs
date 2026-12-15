@@ -77,6 +77,24 @@ public class PartSocket : XRSocketInteractor
         }
     }
 
+    /// <summary>현재 꽂혀 있는 부품을 손으로 뺄 수 없게 잠근다.</summary>
+    public void LockPart()
+    {
+        if (firstInteractableSelected is CleanerPart part)
+        {
+            part.Lock();
+        }
+    }
+
+    /// <summary>잠금을 해제한다. (재분해가 필요할 때)</summary>
+    public void UnlockPart()
+    {
+        if (firstInteractableSelected is CleanerPart part)
+        {
+            part.Unlock();
+        }
+    }
+
     private bool IsAccepted(Transform target)
     {
         CleanerPart part = target.GetComponent<CleanerPart>();

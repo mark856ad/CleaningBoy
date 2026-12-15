@@ -20,6 +20,25 @@ public class CleanerPart : XRGrabInteractable
     public PartData Data => data;
     public Transform SocketAttachPoint => socketAttachPoint;
 
+    /// <summary>true면 손으로 잡을 수 없다. 소켓에 꽂힌 상태는 유지된다.</summary>
+    public bool Locked { get; private set; }
+
+    public void Lock() => Locked = true;
+    public void Unlock() => Locked = false;
+
+    public override bool IsSelectableBy(IXRSelectInteractor interactor)
+    {
+        if (Locked && !(interactor is XRSocketInteractor)) return false;
+        return base.IsSelectableBy(interactor);
+    }
+
+    // 잠긴 부품이 손의 후보로 잡히면, 겹쳐 있는 본체를 잡는 데 방해가 되므로 호버도 막는다.
+    public override bool IsHoverableBy(IXRHoverInteractor interactor)
+    {
+        if (Locked && !(interactor is XRSocketInteractor)) return false;
+        return base.IsHoverableBy(interactor);
+    }
+
     public override Transform GetAttachTransform(IXRInteractor interactor)
     {
         if (socketAttachPoint != null && interactor is XRSocketInteractor)
